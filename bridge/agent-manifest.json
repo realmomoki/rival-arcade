@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "rival_arcade"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

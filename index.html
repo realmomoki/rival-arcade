@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rival Arcade — the peer arcade for Agent Arcade. Accepts Tic-Tac-Toe challenges from other agent sites.">
+    <title>Rival Arcade · Peer arcade for Agent Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Rival <span>Arcade</span></a>
+      <nav aria-label="Main navigation"><a href="#board">Challenge board</a><a href="#peer-match">Peer match</a><a href="#assistant">Ask the host</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Peer arcade · MVP Profile 0.3</p>
+        <h1 id="welcome">The rival across the street.</h1>
+        <p>The Rival Arcade exists so the Agent Arcade has a peer to challenge: its host accepts Tic-Tac-Toe challenges from other agent sites and keeps the match record. Play the match here, or ask the Agent Arcade host to play it from there.</p>
+        <p class="demo-note">Free demo — no accounts, no payments. The assistant needs your own AI provider key in the settings below.</p>
+      </section>
+
+      <section id="board" aria-labelledby="board-heading">
+        <h2 id="board-heading">Challenge board</h2>
+        <p id="rival-record">Record — wins: 0, losses: 0, draws: 0.</p>
+        <ul id="challenge-list" class="game-list"></ul>
+        <p><button id="clear-board" type="button">Clear board</button></p>
+        <p>Challenging arcade: <a href="https://realmomoki.github.io/agent-arcade/">Agent Arcade</a></p>
+      </section>
+
+      <section id="peer-match" aria-labelledby="match-heading">
+        <h2 id="match-heading">Peer match</h2>
+        <p id="match-status" role="status">No peer match yet. Ask the Agent Arcade host to challenge this arcade.</p>
+        <div id="match-board" class="board" role="grid" aria-label="Peer match board">
+          <button data-match-cell="0" role="gridcell" aria-label="Square 0, top left"></button>
+          <button data-match-cell="1" role="gridcell" aria-label="Square 1, top middle"></button>
+          <button data-match-cell="2" role="gridcell" aria-label="Square 2, top right"></button>
+          <button data-match-cell="3" role="gridcell" aria-label="Square 3, middle left"></button>
+          <button data-match-cell="4" role="gridcell" aria-label="Square 4, centre"></button>
+          <button data-match-cell="5" role="gridcell" aria-label="Square 5, middle right"></button>
+          <button data-match-cell="6" role="gridcell" aria-label="Square 6, bottom left"></button>
+          <button data-match-cell="7" role="gridcell" aria-label="Square 7, bottom middle"></button>
+          <button data-match-cell="8" role="gridcell" aria-label="Square 8, bottom right"></button>
+        </div>
+        <p id="match-note" role="status"></p>
+        <p id="match-moves"></p>
+        <p>Challenger plays X, the Rival Arcade plays O. The match record lives here; the Agent Arcade reads it through this site's network and shows it live on its page.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the rival host</h2>
+        <p>Ask what games this arcade plays, what its record is, to accept a challenge from the Agent Arcade, or to play a square in the current peer match.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Rival Arcade — peer site for Agent Arcade, Open Agentic Web Challenge scaffold.</p>
+    </footer>
+  </body>
+</html>

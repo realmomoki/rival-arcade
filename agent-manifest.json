@@ -1,0 +1,77 @@
+{
+  "brand": "Rival Arcade",
+  "networks": [
+    {
+      "name": "rival_arcade",
+      "front_man": "rival_host",
+      "hocon": "./rival_arcade.network.json",
+      "description": "The Rival Arcade: a peer arcade that accepts Tic-Tac-Toe challenges from other agent sites and keeps the peer-match record.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What games do you play here?",
+        "What is your match record?",
+        "Accept a Tic-Tac-Toe challenge from the Agent Arcade.",
+        "Play square 4 in our match."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The rival never calls another site; it only answers the Agent Arcade through its action bridge, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rival_arcade",
+    "front_man": "rival_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0e7490"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rival_arcade",
+        "front_man": "rival_host",
+        "aliases": [
+          "rival_arcade",
+          "rival_host"
+        ],
+        "url": "rival_arcade"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rival_state",
+      "accept_challenge",
+      "make_match_move"
+    ]
+  }
+}

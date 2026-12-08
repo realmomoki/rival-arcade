@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "rival_arcade": {
+      "agent_arcade": "https://realmomoki.github.io/agent-arcade/agent_arcade"
+    }
+  }
+}
